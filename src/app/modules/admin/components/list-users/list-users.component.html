@@ -1,0 +1,70 @@
+<div class="users-container">
+  <div class="users-header">
+    <h2 class="users-title">Liste des utilisateurs</h2>
+    <button (click)="openCreateUserModal()" class="create-btn">
+      <i class="icon">➕</i> Créer un utilisateur
+    </button>
+  </div>
+
+  <div *ngIf="users.length > 0" class="users-table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom d'utilisateur</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Domaine</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td class="username-cell">
+            <span class="user-icon">👤</span>
+            {{ user.username }}
+          </td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone || '-' }}</td>
+          <td>{{ user.domaine?.name || '-' }}</td>
+          <td class="actions-cell">
+            <button (click)="openEditUserModal(user)" class="action-btn edit-btn" title="Modifier">
+              ✏️
+            </button>
+            <button (click)="deleteUser(user.id)" class="action-btn delete-btn" title="Supprimer">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="users.length === 0" class="empty-state">
+    <div class="empty-icon">👥</div>
+    <p>Aucun utilisateur trouvé</p>
+    <button (click)="openCreateUserModal()" class="create-btn">
+      <i class="icon">➕</i> Créer un utilisateur
+    </button>
+  </div>
+<!-- Modale de création (identique à votre ancien code) -->
+  <div class="modal-overlay" *ngIf="showCreateUserModal">
+    <div class="modal-content">
+      <app-create-user 
+        (close)="closeCreateUserModal()" 
+        (created)="onUserCreated()">
+      </app-create-user>
+    </div>
+  </div>
+
+  <!-- Modale d'édition (identique à votre ancien code) -->
+  <div class="modal-overlay" *ngIf="showEditUserModal && editingUser">
+    <div class="modal-content">
+      <app-edit-user 
+        [username]="editingUser" 
+        (close)="closeEditUserModal()">
+      </app-edit-user>
+    </div>
+  </div>
+</div>

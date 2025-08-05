@@ -1,0 +1,62 @@
+<div class="edit-user-container">
+  <button class="btn-close" (click)="close.emit()">×</button>
+
+  <h2 class="page-title">Modifier l'utilisateur</h2>
+
+  <form (ngSubmit)="updateUser()" class="user-form">
+    <div class="form-group">
+      <label>Nom d'utilisateur</label>
+      <input type="text" [value]="user.username" disabled class="disabled-input" />
+    </div>
+
+    <!-- Le reste du formulaire reste inchangé -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="user.email" name="email" required />
+    </div>
+
+    <div class="form-group">
+      <label>Téléphone</label>
+      <input type="text" [(ngModel)]="user.phone" name="phone" />
+    </div>
+
+    <h3 class="section-title">Permissions</h3>
+
+    <div *ngFor="let perm of user.permissions; let i = index" class="permission-group">
+      <div class="permission-header">
+        <h4>Permission {{ i + 1 }}</h4>
+        <button type="button" class="btn-remove" (click)="removePermission(i)">
+          Supprimer
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Domaine</label>
+        <select [(ngModel)]="perm.domaine" [name]="'domaine'+i" required>
+          <option *ngFor="let domaine of availableDomaines" [value]="domaine">
+            {{ domaine }}
+          </option>
+        </select>
+      </div>
+
+      <div class="actions-group">
+        <label>Actions autorisées :</label>
+        <div class="checkboxes">
+          <label *ngFor="let action of availableActions" class="checkbox">
+            <input type="checkbox" 
+                   [checked]="perm.actions.includes(action)"
+                   (change)="onActionChange($event, action, i)"
+                   [name]="'action_'+i+'_'+action" />
+            {{ action }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-add" (click)="addPermission()">Ajouter une permission</button>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Enregistrer</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,36 @@
+<div class="upload-container">
+  <h2 class="upload-title">📤 Téléverser un document</h2>
+
+  <div class="upload-form">
+    <!-- Sélection de fichier -->
+    <div class="form-group">
+      <label class="file-label">
+        <input type="file" (change)="onFileSelected($event)" class="file-input">
+        <span class="file-button">Parcourir les fichiers</span>
+        <span class="file-name" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+        <span class="file-name" *ngIf="!selectedFile">Aucun fichier sélectionné</span>
+      </label>
+    </div>
+
+    <!-- Sélection du domaine -->
+    <div class="form-group">
+      <label class="form-label">Domaine :</label>
+      <select [(ngModel)]="selectedDomaineName" class="form-select">
+        <option *ngFor="let d of domaines" [value]="d.name">{{ d.name }}</option>
+      </select>
+    </div>
+
+    <!-- Tags -->
+    <div class="form-group">
+      <label class="form-label">Mots-clés (séparés par des virgules) :</label>
+      <input type="text" [(ngModel)]="tags" class="form-input" placeholder="ex: rapport, 2023, finances">
+    </div>
+
+    <button class="upload-btn" (click)="onUpload()" [disabled]="!selectedFile || !selectedDomaineName">Téléverser le document</button>
+
+    <!-- Message de statut -->
+    <div *ngIf="uploadMessage" class="message" [class.success]="uploadMessage.includes('réussi')">
+      {{ uploadMessage }}
+    </div>
+  </div>
+</div>

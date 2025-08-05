@@ -1,0 +1,57 @@
+<div class="sidebar-overlay" ></div>
+<div class="sidebar-content">
+  <div class="sidebar-header">
+    <h3>Bienvenue, {{ username }}</h3>
+    <p *ngIf="role">Rôle : {{ role }}</p>
+  </div>
+
+  <ul class="ai-nav-links">
+      <!-- Liens communs -->
+      <li class="ai-nav-item">
+        <a routerLink="/documents/files" class="ai-nav-link">
+          <svg class="ai-nav-icon" viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          <span>Files</span>
+        </a>
+      </li>
+      <li class="ai-nav-item">
+        <a routerLink="/documents/upload" class="ai-nav-link">
+          <svg class="ai-nav-icon" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+          <span>Upload</span>
+        </a>
+      </li>
+
+      <!-- Liens admin uniquement -->
+      <ng-container *ngIf="role === 'admin'">
+        <li class="ai-nav-item">
+          <a routerLink="/admin/admin-home" class="ai-nav-link">
+            <svg class="ai-nav-icon" viewBox="0 0 24 24">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="ai-nav-item">
+          <a routerLink="/admin/list-users" class="ai-nav-link">
+            <svg class="ai-nav-icon" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.07 18.28c.43-.9 3.05-1.78 4.93-1.78s4.51.88 4.93 1.78C15.57 19.36 13.86 20 12 20s-3.57-.64-4.93-1.72zm11.29-1.45c-1.43-1.74-4.9-2.33-6.36-2.33s-4.93.59-6.36 2.33C4.62 15.49 4 13.82 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.82-.62 3.49-1.64 4.83zM12 6c-1.94 0-3.5 1.56-3.5 3.5S10.06 13 12 13s3.5-1.56 3.5-3.5S13.94 6 12 6zm0 5c-.83 0-1.5-.67-1.5-1.5S11.17 8 12 8s1.5.67 1.5 1.5S12.83 11 12 11z"/>
+            </svg>
+            <span>Utilisateurs</span>
+          </a>
+        </li>
+      </ng-container>
+
+      <li class="ai-nav-item ai-nav-logout">
+        <a (click)="logout()" class="ai-nav-link">
+          <svg class="ai-nav-icon" viewBox="0 0 24 24">
+            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+          </svg>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+</div>
+

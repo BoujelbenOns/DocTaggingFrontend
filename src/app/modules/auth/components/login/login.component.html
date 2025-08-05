@@ -1,0 +1,46 @@
+<div class="ai-tagging-container">
+  <div class="ai-header">
+    <div class="ai-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4d8af0">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+      </svg>
+    </div>
+    <h1>Tagging Automatique IA</h1>
+    <p class="ai-subtitle">Laissez l'IA analyser et taguer vos documents</p>
+  </div>
+
+  <form (ngSubmit)="login()" class="ai-login-form">
+    <div class="ai-input-group">
+      <label for="username" class="ai-label-fixed">Identifiant</label>
+      <input type="text" [(ngModel)]="username" name="username" id="username" required 
+             class="ai-input-fixed" />
+    </div>
+
+    <div class="ai-input-group">
+      <label for="password" class="ai-label-fixed">Mot de passe</label>
+      <input type="password" [(ngModel)]="password" name="password" id="password" required 
+             class="ai-input-fixed" />
+    </div>
+
+    <button type="submit" class="ai-submit-btn">
+      <span>Connexion</span>
+      <svg class="ai-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <p *ngIf="errorMessage" class="ai-error-message">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      {{ errorMessage }}
+    </p>
+  </form>
+
+  <div class="ai-tech-decoration">
+    <div class="ai-node"></div>
+    <div class="ai-node"></div>
+    <div class="ai-node"></div>
+    <div class="ai-connection"></div>
+  </div>
+</div>

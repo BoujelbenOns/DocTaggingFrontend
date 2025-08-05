@@ -1,0 +1,69 @@
+<div class="documents-container">
+  <div class="documents-header">
+    <h2 class="documents-title">Liste des documents</h2>
+  
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <span class="error-icon">⚠️</span> {{ errorMessage }}
+  </div>
+
+  <div *ngIf="documents.length > 0" class="documents-table-container">
+    <table class="documents-table">
+      <thead>
+        <tr>
+          <th>Nom du fichier</th>
+          <th>Domaine</th>
+          <th>Tags</th>
+          <th>Uploadé par</th>
+          <th>Date d'upload</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of documents">
+          <td class="filename-cell">
+            <span class="file-icon">{{ getFileIcon(doc.fileType) }}</span>
+            {{ doc.filename }}
+          </td>
+          <td>{{ doc.domaine?.name || '-' }}</td>
+          <td>
+            <span *ngIf="editingDoc?.id !== doc.id">{{ doc.tags || '-' }}</span>
+            <div *ngIf="editingDoc?.id === doc.id" class="edit-tags-container">
+              <input [(ngModel)]="editTags" class="tags-input" />
+              <button (click)="saveTags(doc.id)" class="save-btn" title="Enregistrer">
+                💾
+              </button>
+            </div>
+          </td>
+          <td>{{ doc.uploadedBy }}</td>
+          <td>{{ doc.uploadDate | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="filetype-cell">{{ doc.fileType }}</td>
+          <td class="actions-cell">
+            <button (click)="download(doc.id)" [disabled]="!canDownload(doc)" 
+                    class="action-btn download-btn" title="Télécharger">
+              📥
+            </button>
+            <button (click)="delete(doc.id)" [disabled]="!canDelete(doc)" 
+                    class="action-btn delete-btn" title="Supprimer">
+              🗑️
+            </button>
+            <button (click)="toggleEdit(doc)" [disabled]="!canEdit(doc)" 
+                    class="action-btn edit-btn" title="Modifier les tags">
+              ✏️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="documents.length === 0" class="empty-state">
+    <div class="empty-icon">📁</div>
+    <p>Aucun document trouvé</p>
+    <button class="upload-cta" routerLink="/documents/upload">
+      Uploader un document
+    </button>
+  </div>
+</div>
